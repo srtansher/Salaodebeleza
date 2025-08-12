@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Estética - Salão de Beleza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .service-card { transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .cart-item { animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .modal { backdrop-filter: blur(10px); }
+        .section-card { transition: all 0.3s ease; cursor: pointer; }
+        .section-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div onclick="showHome()" class="cursor-pointer">
+                    <h1 class="text-3xl font-bold">✨ Bella Estética</h1>
+                    <p class="text-purple-100">Sua beleza é nossa especialidade</p>
+                </div>
+                <button onclick="toggleCart()" class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors flex items-center gap-2">
+                    📅 Agendamentos (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page - Service Categories -->
+    <div id="home-page" class="page active">
+        <main class="container mx-auto px-4 py-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
+                <p class="text-xl text-gray-600 mb-4">Escolha a categoria de serviço desejada</p>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 max-w-2xl mx-auto rounded-lg">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-yellow-700">
+                                <strong>Importante:</strong> O pré-agendamento está sujeito a alteração conforme disponibilidade de data e horário em nossa agenda. Entraremos em contato para confirmar.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div onclick="showPage('manicure-page')" class="section-card bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="text-6xl mb-4">💅</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Manicure & Pedicure</h3>
+                    <p class="text-gray-600">Cuidados completos para suas unhas</p>
+                </div>
+                
+                <div onclick="showPage('cilios-page')" class="section-card bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="text-6xl mb-4">👁️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Cílios</h3>
+                    <p class="text-gray-600">Realce seu olhar com nossos tratamentos</p>
+                </div>
+                
+                <div onclick="showPage('sobrancelhas-page')" class="section-card bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="text-6xl mb-4">🤨</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Sobrancelhas</h3>
+                    <p class="text-gray-600">Design perfeito para seu rosto</p>
+                </div>
+                
+                <div onclick="showPage('cabelo-page')" class="section-card bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="text-6xl mb-4">💇‍♀️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Cabelo</h3>
+                    <p class="text-gray-600">Transforme seu visual com estilo</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Manicure & Pedicure Page -->
+    <div id="manicure-page" class="page">
+        <main class="container mx-auto px-4 py-8">
+            <div class="flex items-center mb-8">
+                <button onclick="showHome()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors mr-4">← Voltar</button>
+                <h2 class="text-3xl font-bold text-gray-800">💅 Manicure & Pedicure</h2>
+            </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">💅</div>
+                    <h3 class="text-xl font-semibold mb-2">Manicure Tradicional</h3>
+                    <p class="text-gray-600 mb-4">Cuidado completo das unhas das mãos com esmaltação</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 25,00</span>
+                        <button onclick="addToCart('Manicure Tradicional', 25)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🦶</div>
+                    <h3 class="text-xl font-semibold mb-2">Pedicure Completa</h3>
+                    <p class="text-gray-600 mb-4">Tratamento completo dos pés com hidratação</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 35,00</span>
+                        <button onclick="addToCart('Pedicure Completa', 35)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-semibold mb-2">Manicure + Pedicure</h3>
+                    <p class="text-gray-600 mb-4">Combo completo com desconto especial</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 50,00</span>
+                        <button onclick="addToCart('Manicure + Pedicure', 50)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cílios Page -->
+    <div id="cilios-page" class="page">
+        <main class="container mx-auto px-4 py-8">
+            <div class="flex items-center mb-8">
+                <button onclick="showHome()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors mr-4">← Voltar</button>
+                <h2 class="text-3xl font-bold text-gray-800">👁️ Cílios</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">👁️</div>
+                    <h3 class="text-xl font-semibold mb-2">Extensão de Cílios</h3>
+                    <p class="text-gray-600 mb-4">Aplicação de cílios fio a fio para olhar marcante</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 80,00</span>
+                        <button onclick="addToCart('Extensão de Cílios', 80)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">💫</div>
+                    <h3 class="text-xl font-semibold mb-2">Lifting de Cílios</h3>
+                    <p class="text-gray-600 mb-4">Curvatura natural dos cílios com duração prolongada</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 60,00</span>
+                        <button onclick="addToCart('Lifting de Cílios', 60)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🎭</div>
+                    <h3 class="text-xl font-semibold mb-2">Tintura de Cílios</h3>
+                    <p class="text-gray-600 mb-4">Coloração profissional para realçar o olhar</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 40,00</span>
+                        <button onclick="addToCart('Tintura de Cílios', 40)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sobrancelhas Page -->
+    <div id="sobrancelhas-page" class="page">
+        <main class="container mx-auto px-4 py-8">
+            <div class="flex items-center mb-8">
+                <button onclick="showHome()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors mr-4">← Voltar</button>
+                <h2 class="text-3xl font-bold text-gray-800">🤨 Sobrancelhas</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🤨</div>
+                    <h3 class="text-xl font-semibold mb-2">Design de Sobrancelhas</h3>
+                    <p class="text-gray-600 mb-4">Modelagem perfeita com pinça e cera</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 30,00</span>
+                        <button onclick="addToCart('Design de Sobrancelhas', 30)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-semibold mb-2">Henna para Sobrancelhas</h3>
+                    <p class="text-gray-600 mb-4">Coloração natural com henna de alta qualidade</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 45,00</span>
+                        <button onclick="addToCart('Henna para Sobrancelhas', 45)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">💉</div>
+                    <h3 class="text-xl font-semibold mb-2">Micropigmentação</h3>
+                    <p class="text-gray-600 mb-4">Técnica avançada para sobrancelhas perfeitas</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 200,00</span>
+                        <button onclick="addToCart('Micropigmentação', 200)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cabelo Page -->
+    <div id="cabelo-page" class="page">
+        <main class="container mx-auto px-4 py-8">
+            <div class="flex items-center mb-8">
+                <button onclick="showHome()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors mr-4">← Voltar</button>
+                <h2 class="text-3xl font-bold text-gray-800">💇‍♀️ Cabelo</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">✂️</div>
+                    <h3 class="text-xl font-semibold mb-2">Corte Feminino</h3>
+                    <p class="text-gray-600 mb-4">Corte personalizado com lavagem e finalização</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 45,00</span>
+                        <button onclick="addToCart('Corte Feminino', 45)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-semibold mb-2">Coloração</h3>
+                    <p class="text-gray-600 mb-4">Tintura profissional com produtos de qualidade</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 80,00</span>
+                        <button onclick="addToCart('Coloração', 80)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🌊</div>
+                    <h3 class="text-xl font-semibold mb-2">Escova Progressiva</h3>
+                    <p class="text-gray-600 mb-4">Alisamento natural com tratamento nutritivo</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 120,00</span>
+                        <button onclick="addToCart('Escova Progressiva', 120)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">💫</div>
+                    <h3 class="text-xl font-semibold mb-2">Hidratação</h3>
+                    <p class="text-gray-600 mb-4">Tratamento intensivo para cabelos ressecados</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 35,00</span>
+                        <button onclick="addToCart('Hidratação', 35)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-semibold mb-2">Penteado para Festa</h3>
+                    <p class="text-gray-600 mb-4">Penteado elegante para ocasiões especiais</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 60,00</span>
+                        <button onclick="addToCart('Penteado para Festa', 60)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+                <div class="service-card bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🌟</div>
+                    <h3 class="text-xl font-semibold mb-2">Luzes/Mechas</h3>
+                    <p class="text-gray-600 mb-4">Técnica de iluminação para realçar o visual</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-purple-600">R$ 100,00</span>
+                        <button onclick="addToCart('Luzes/Mechas', 100)" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Agendar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-gray-800">📅 Seus Agendamentos</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+        </div>
+        <div id="cart-items" class="p-6 flex-1 overflow-y-auto max-h-96">
+            <p class="text-gray-500 text-center">Nenhum serviço agendado</p>
+        </div>
+        <div class="p-6 border-t">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xl font-bold">Total:</span>
+                <span id="cart-total" class="text-2xl font-bold text-purple-600">R$ 0,00</span>
+            </div>
+            <div class="space-y-3">
+                <button onclick="toggleCart()" class="w-full bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors">
+                    Continuar Agendando
+                </button>
+                <button onclick="proceedToScheduling()" id="checkout-btn" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed" disabled>
+                    Finalizar Pré-Agendamento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scheduling Modal -->
+    <div id="scheduling-modal" class="fixed inset-0 bg-black bg-opacity-50 modal hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">📅 Agendar Serviços</h3>
+            
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Nome Completo:</label>
+                <input type="text" id="client-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Digite seu nome">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Telefone:</label>
+                <input type="tel" id="client-phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="(11) 99999-9999">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Data Preferida:</label>
+                <select id="preferred-date" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <option value="">Selecione uma data</option>
+                </select>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 font-semibold mb-2">Horário Preferido:</label>
+                <select id="preferred-time" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <option value="">Selecione um horário</option>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                    <option value="18:00">18:00</option>
+                </select>
+            </div>
+
+            <div class="flex gap-4">
+                <button onclick="closeSchedulingModal()" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                    Cancelar
+                </button>
+                <button onclick="finalizeScheduling()" class="flex-1 bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                    Finalizar Pré-Agendamento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo e Descrição -->
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">✨ Bella Estética</h3>
+                    <p class="text-purple-100 mb-4">
+                        Há mais de 10 anos cuidando da sua beleza com carinho, profissionalismo e os melhores produtos do mercado. Sua satisfação é nossa prioridade!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://instagram.com/bellaestética" target="_blank" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://facebook.com/bellaestética" target="_blank" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/5511999999999" target="_blank" class="bg-white bg-opacity-20 hover:bg-opacity-30 p-3 rounded-full transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contato -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">📞 Contato</h4>
+                    <div class="space-y-3 text-purple-100">
+                        <div class="flex items-center">
+                            <span class="mr-2">📱</span>
+                            <span>(11) 99999-9999</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="mr-2">📧</span>
+                            <span>contato@bellaestética.com</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="mr-2 mt-1">📍</span>
+                            <span>Rua das Flores, 123<br>Centro - São Paulo/SP<br>CEP: 01234-567</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horário de Funcionamento -->
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">🕐 Funcionamento</h4>
+                    <div class="space-y-2 text-purple-100">
+                        <div class="flex justify-between">
+                            <span>Terça a Sexta:</span>
+                            <span>9h às 18h</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Sábado:</span>
+                            <span>9h às 17h</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Dom/Seg:</span>
+                            <span class="text-red-300">Fechado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h5 class="font-semibold mb-2">💳 Formas de Pagamento</h5>
+                        <p class="text-sm text-purple-100">Dinheiro, PIX, Cartão de Débito e Crédito</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha divisória -->
+            <div class="border-t border-purple-300 border-opacity-30 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-purple-100 text-sm">
+                        © 2024 Bella Estética. Todos os direitos reservados.
+                    </p>
+                    <p class="text-purple-100 text-sm mt-2 md:mt-0">
+                        Desenvolvido com 💜 para sua beleza
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let cartTotal = 0;
+
+        // Generate available dates (Tuesday to Saturday for next 4 weeks)
+        function generateAvailableDates() {
+            const dateSelect = document.getElementById('preferred-date');
+            const today = new Date();
+            const dates = [];
+
+            for (let i = 0; i < 28; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                const dayOfWeek = date.getDay();
+                
+                // Tuesday (2) to Saturday (6)
+                if (dayOfWeek >= 2 && dayOfWeek <= 6) {
+                    const dateStr = date.toLocaleDateString('pt-BR');
+                    const dayName = date.toLocaleDateString('pt-BR', { weekday: 'long' });
+                    dates.push({ value: dateStr, text: `${dayName}, ${dateStr}` });
+                }
+            }
+
+            dates.forEach(date => {
+                const option = document.createElement('option');
+                option.value = date.value;
+                option.textContent = date.text;
+                dateSelect.appendChild(option);
+            });
+        }
+
+        function addToCart(serviceName, price) {
+            const existingItem = cart.find(item => item.name === serviceName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: serviceName, price: price, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            
+            // Abrir automaticamente a lateral do carrinho
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        function removeFromCart(serviceName) {
+            cart = cart.filter(item => item.name !== serviceName);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotalElement = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+
+            cartCount.textContent = totalItems;
+            cartTotalElement.textContent = `R$ ${cartTotal.toFixed(2).replace('.', ',')}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Nenhum serviço agendado</p>';
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item flex justify-between items-center p-3 bg-gray-50 rounded-lg mb-3">
+                        <div>
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-gray-600">Qtd: ${item.quantity} | R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</p>
+                        </div>
+                        <button onclick="removeFromCart('${item.name}')" class="text-red-500 hover:text-red-700 font-bold">×</button>
+                    </div>
+                `).join('');
+                checkoutBtn.disabled = false;
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function proceedToScheduling() {
+            if (cart.length === 0) return;
+            
+            document.getElementById('scheduling-modal').classList.remove('hidden');
+            document.getElementById('scheduling-modal').classList.add('flex');
+        }
+
+        function closeSchedulingModal() {
+            document.getElementById('scheduling-modal').classList.add('hidden');
+            document.getElementById('scheduling-modal').classList.remove('flex');
+        }
+
+        function finalizeScheduling() {
+            const name = document.getElementById('client-name').value;
+            const phone = document.getElementById('client-phone').value;
+            const date = document.getElementById('preferred-date').value;
+            const time = document.getElementById('preferred-time').value;
+
+            if (!name || !phone || !date || !time) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+
+            // Create WhatsApp message
+            const services = cart.map(item => `${item.name} (${item.quantity}x) - R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}`).join('\n');
+            
+            const message = `🌟 *SOLICITAÇÃO DE PRÉ-AGENDAMENTO - BELLA ESTÉTICA* 🌟
+
+👤 *Cliente:* ${name}
+📱 *Telefone:* ${phone}
+📅 *Data Preferida:* ${date}
+🕐 *Horário Preferido:* ${time}
+
+💅 *Serviços Solicitados:*
+${services}
+
+💰 *Total:* R$ ${cartTotal.toFixed(2).replace('.', ',')}
+
+---
+⚠️ *IMPORTANTE: Este é um PRÉ-AGENDAMENTO sujeito a alteração conforme disponibilidade de data e horário em nossa agenda.*
+
+Entraremos em contato em breve para confirmar a disponibilidade e finalizar seu agendamento! ✨`;
+
+            const whatsappUrl = `https://wa.me/5511999999999?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            // Reset cart and close modals
+            cart = [];
+            updateCartDisplay();
+            closeSchedulingModal();
+            toggleCart();
+            
+            // Reset form
+            document.getElementById('client-name').value = '';
+            document.getElementById('client-phone').value = '';
+            document.getElementById('preferred-date').value = '';
+            document.getElementById('preferred-time').value = '';
+
+            alert('Redirecionando para o WhatsApp! Seu pré-agendamento foi enviado. Aguarde nossa confirmação de disponibilidade.');
+        }
+
+        // Page navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function showHome() {
+            showPage('home-page');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            generateAvailableDates();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d53ef7d7fff1ea',t:'MTc1NDg4OTIzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
